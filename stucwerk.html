@@ -217,4 +217,38 @@ document.querySelectorAll('.md').forEach(function(m){m.addEventListener('click',
 lb.querySelectorAll('.bt button').forEach(function(b){b.addEventListener('click',function(){toon(cur.id,cur.v,b.dataset.z);});});
 function sluit(){lb.classList.remove('op');hd.innerHTML='';}
 lb.querySelector('.x').addEventListener('click',sluit);lb.addEventListener('click',function(ev){if(ev.target===lb)sluit();});document.addEventListener('keydown',function(ev){if(ev.key==='Escape')sluit();});
-</script></body></html>
+</script><!--kies-ads--><style>
+.ad.houd{outline:4px solid #91C747;outline-offset:4px;border-radius:14px}
+.houd-knop{font:700 14px S,sans-serif;background:#fff;border:1.5px solid #17181C;border-radius:999px;padding:6px 14px;cursor:pointer;margin-left:8px}
+.ad.houd .houd-knop{background:#91C747;border-color:#91C747;color:#fff}
+#kiesbalk{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#17181C;color:#fff;padding:12px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;font:600 15px S,sans-serif}
+#kiesbalk input{flex:1;min-width:0;font:600 15px S,sans-serif;padding:9px 12px;border-radius:10px;border:0}
+#kiesbalk button{font:700 15px S,sans-serif;background:#E8C61A;color:#17181C;border:0;border-radius:10px;padding:10px 16px;cursor:pointer}
+#kiesbalk .wis{background:#fff}
+body{padding-bottom:80px}
+</style><script>
+(function(){
+var SLEUTEL='voortman-ads-houden';
+var gekozen={};try{gekozen=JSON.parse(localStorage.getItem(SLEUTEL)||'{}');}catch(e){}
+var balk=document.createElement('div');balk.id='kiesbalk';
+balk.innerHTML='<span>Houden:</span><input readonly placeholder="Klik bij een ad op Houden"><button type="button" class="kp">Kopieer</button><button type="button" class="wis">Wis alles</button>';
+document.body.appendChild(balk);
+var veld=balk.querySelector('input');
+function nr(a){var b=a.querySelector('.tg b');var m=b&&b.textContent.match(/Ad\s*(\d+)/);return m?m[1]:a.dataset.id;}
+function toon(){
+  var n=Object.keys(gekozen).sort(function(x,y){return x-y;});
+  veld.value=n.length?'Ads houden: '+n.map(function(x){return 'Ad '+x;}).join(', '):'';
+  document.querySelectorAll('.ad').forEach(function(a){var aan=!!gekozen[nr(a)];a.classList.toggle('houd',aan);var k=a.querySelector('.houd-knop');if(k){k.textContent=aan?'✓ Houden':'Houden';k.setAttribute('aria-pressed',aan);}});
+  localStorage.setItem(SLEUTEL,JSON.stringify(gekozen));
+}
+document.querySelectorAll('.ad').forEach(function(a){
+  var plek=a.querySelector('.tg > div')||a.querySelector('.tg');if(!plek)return;
+  var k=document.createElement('button');k.type='button';k.className='houd-knop';k.textContent='Houden';
+  k.addEventListener('click',function(ev){ev.stopPropagation();var n=nr(a);if(gekozen[n])delete gekozen[n];else gekozen[n]=1;toon();});
+  plek.appendChild(k);
+});
+balk.querySelector('.kp').addEventListener('click',function(){veld.select();if(navigator.clipboard)navigator.clipboard.writeText(veld.value);this.textContent='Gekopieerd';var t=this;setTimeout(function(){t.textContent='Kopieer';},1500);});
+balk.querySelector('.wis').addEventListener('click',function(){gekozen={};toon();});
+toon();
+})();
+</script><!--kies-ads--></body></html>
